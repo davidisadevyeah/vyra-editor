@@ -9,7 +9,6 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
-import com.example.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -38,6 +37,11 @@ tailrec fun Context?.findActivity(): Activity? = when (this) {
 object GoogleAuthManager {
     private const val TAG = "VyraAuth"
 
+    private fun resolveDefaultWebClientId(context: Context): String? {
+        val resId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+        return if (resId != 0) runCatching { context.getString(resId) }.getOrNull() else null
+    }
+
     fun attemptSilentAutoSignIn(
         context: Context,
         scope: CoroutineScope,
@@ -52,7 +56,7 @@ object GoogleAuthManager {
             onSignedOut()
             return
         }
-        val clientId = runCatching { context.getString(R.string.default_web_client_id) }.getOrNull()
+        val clientId = resolveDefaultWebClientId(context)
         if (clientId.isNullOrBlank()) {
             onSignedOut()
             return
@@ -94,7 +98,7 @@ object GoogleAuthManager {
             onError("Unable to open Google Sign-In without an Activity context.")
             return
         }
-        val clientId = runCatching { context.getString(R.string.default_web_client_id) }.getOrNull()
+        val clientId = resolveDefaultWebClientId(context)
         if (clientId.isNullOrBlank()) {
             onError("Google Sign-In configuration missing (default_web_client_id).")
             return

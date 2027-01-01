@@ -1,0 +1,342 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+        data.handle is string && data.handle.size() >= 2 && data.handle.size() <= 32 &&
+        (!('bio' in data) || (data.bio is string && data.bio.size() <= 300)) &&
+        (!('verified' in data) || data.verified is bool) &&
+        (!('followersCount' in data) || (data.followersCount is int && data.followersCount >= 0)) &&
+        (!('followingCount' in data) || (data.followingCount is int && data.followingCount >= 0));
+    }
+
+    function isValidCloudProject(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.resolution is string && data.resolution.size() <= 24 &&
+        data.fps is int && data.fps >= 12 && data.fps <= 120 &&
+        data.durationMs is int && data.durationMs >= 0 && data.durationMs <= 600000 &&
+        data.layerCount is int && data.layerCount >= 0 && data.layerCount <= 500 &&
+        data.version is int && data.version >= 1 &&
+        data.shareEnabled is bool &&
+        data.projectJson is string && data.projectJson.size() <= 500000;
+    }
+
+    function isValidCommunityPost(data) {
+      return data.authorId is string && data.authorId.size() <= 128 &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60 &&
+        data.authorHandle is string && data.authorHandle.size() >= 2 && data.authorHandle.size() <= 32 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+        data.caption is string && data.caption.size() <= 1000 &&
+        data.category in ['EDIT', 'SHOWCASE', 'TUTORIAL', 'EXPERIMENT', 'TEMPLATE'] &&
+        (!('styleTag' in data) || (data.styleTag is string && data.styleTag.size() <= 50)) &&
+        data.likesCount is int && data.likesCount >= 0 &&
+        data.commentsCount is int && data.commentsCount >= 0;
+    }
+
+    function isValidComment(data) {
+      return data.authorId is string && data.authorId.size() <= 128 &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60 &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 500;
+    }
+
+    function isValidMarketAsset(data) {
+      return data.creatorId is string && data.creatorId.size() <= 128 &&
+        data.creatorName is string && data.creatorName.size() >= 1 && data.creatorName.size() <= 60 &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 80 &&
+        data.description is string && data.description.size() <= 800 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 40 &&
+        (!('tags' in data) || (data.tags is list && data.tags.size() <= 10 && (data.tags.size() == 0 || data.tags[0] is string))) &&
+        data.licenseType in ['FREE_CC_BY', 'FREE_PERSONAL', 'COMMERCIAL_PAID'] &&
+        data.priceLabel is string && data.priceLabel.size() <= 24 &&
+        data.version is string && data.version.size() <= 20 &&
+        data.downloadsCount is int && data.downloadsCount >= 0 &&
+        data.ratingSum is int && data.ratingSum >= 0 &&
+        data.ratingCount is int && data.ratingCount >= 0 &&
+        (!('payloadJson' in data) || (data.payloadJson is string && data.payloadJson.size() <= 250000));
+    }
+
+    function isValidCollabProject(data) {
+      return data.ownerId is string && data.ownerId.size() <= 128 &&
+        data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 60 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 500)) &&
+        data.memberUids is list && data.memberUids.size() >= 1 && data.memberUids.size() <= 20 &&
+        data.memberUids[0] is string &&
+        data.version is int && data.version >= 1 &&
+        data.status in ['ACTIVE', 'REVIEW', 'LOCKED'] &&
+        (!('projectJson' in data) || (data.projectJson is string && data.projectJson.size() <= 500000));
+    }
+
+    function isValidCollabComment(data) {
+      return data.authorId is string && data.authorId.size() <= 128 &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60 &&
+        data.projectId is string && data.projectId.size() <= 128 &&
+        data.memberUids is list && data.memberUids.size() >= 1 && data.memberUids.size() <= 20 &&
+        data.memberUids[0] is string &&
+        data.timecodeMs is int && data.timecodeMs >= 0 &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 500 &&
+        data.resolved is bool;
+    }
+
+    function isValidReport(data) {
+      return data.reporterId is string && data.reporterId.size() <= 128 &&
+        data.targetType in ['POST', 'ASSET', 'USER', 'COMMENT'] &&
+        data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 &&
+        data.reason is string && data.reason.size() >= 3 && data.reason.size() <= 400 &&
+        data.status == 'OPEN';
+    }
+
+    // ---- Users (Public creator profile, no email/PII stored) ----
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if isOwner(userId) && isValidId(userId) &&
+        incoming().userId == request.auth.uid &&
+        incoming().keys().hasAll(['userId', 'displayName', 'handle', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'handle', 'bio', 'verified', 'followersCount', 'followingCount', 'createdAt', 'updatedAt']) &&
+        (!('verified' in incoming()) || incoming().verified == false) &&
+        isValidTimestamp(incoming().createdAt) &&
+        isValidTimestamp(incoming().updatedAt) &&
+        isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) && isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (!('verified' in incoming()) || incoming().verified == existing().verified) &&
+        isValidTimestamp(incoming().updatedAt) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'handle', 'bio', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Optional Cloud Projects (strictly owner-isolated)
+      match /cloudProjects/{projectId} {
+        allow get: if isOwner(userId) && isValidId(projectId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(projectId) &&
+          incoming().userId == request.auth.uid &&
+          incoming().keys().hasAll(['userId', 'name', 'resolution', 'fps', 'durationMs', 'layerCount', 'version', 'shareEnabled', 'projectJson', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'name', 'resolution', 'fps', 'durationMs', 'layerCount', 'version', 'shareEnabled', 'projectJson', 'createdAt', 'updatedAt']) &&
+          isValidTimestamp(incoming().createdAt) &&
+          isValidTimestamp(incoming().updatedAt) &&
+          isValidCloudProject(incoming());
+        allow update: if isOwner(userId) && isValidId(projectId) &&
+          isValidCloudProject(incoming()) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isValidTimestamp(incoming().updatedAt) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'resolution', 'fps', 'durationMs', 'layerCount', 'version', 'shareEnabled', 'projectJson', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(projectId);
+      }
+
+      match /blockedUsers/{blockedUid} {
+        allow get: if isOwner(userId) && isValidId(blockedUid);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(blockedUid) &&
+          incoming().blockedUid == blockedUid &&
+          incoming().keys().hasAll(['blockedUid', 'createdAt']) &&
+          incoming().keys().hasOnly(['blockedUid', 'createdAt']) &&
+          isValidTimestamp(incoming().createdAt);
+        allow delete: if isOwner(userId) && isValidId(blockedUid);
+      }
+
+      match /bookmarks/{itemId} {
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(itemId) &&
+          incoming().itemId == itemId &&
+          incoming().itemType in ['POST', 'ASSET'] &&
+          incoming().title is string && incoming().title.size() <= 100 &&
+          incoming().keys().hasAll(['itemId', 'itemType', 'title', 'createdAt']) &&
+          incoming().keys().hasOnly(['itemId', 'itemType', 'title', 'createdAt']) &&
+          isValidTimestamp(incoming().createdAt);
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+    }
+
+    // ---- Community Feed ----
+    match /communityPosts/{postId} {
+      allow get: if isSignedIn() && isValidId(postId);
+      allow list: if isSignedIn() && resource.data.category in ['EDIT', 'SHOWCASE', 'TUTORIAL', 'EXPERIMENT', 'TEMPLATE'];
+
+      allow create: if isSignedIn() && isValidId(postId) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().likesCount == 0 &&
+        incoming().commentsCount == 0 &&
+        incoming().keys().hasAll(['authorId', 'authorName', 'authorHandle', 'title', 'caption', 'category', 'likesCount', 'commentsCount', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['authorId', 'authorName', 'authorHandle', 'title', 'caption', 'category', 'styleTag', 'likesCount', 'commentsCount', 'createdAt', 'updatedAt']) &&
+        isValidTimestamp(incoming().createdAt) &&
+        isValidTimestamp(incoming().updatedAt) &&
+        isValidCommunityPost(incoming());
+
+      allow update: if isSignedIn() && isValidId(postId) &&
+        isValidCommunityPost(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        isValidTimestamp(incoming().updatedAt) && (
+          (existing().authorId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'caption', 'category', 'styleTag', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt']) &&
+            (incoming().likesCount == existing().likesCount + 1 || incoming().likesCount == existing().likesCount - 1)) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['commentsCount', 'updatedAt']) &&
+            incoming().commentsCount == existing().commentsCount + 1)
+        );
+
+      allow delete: if isSignedIn() && isValidId(postId) && existing().authorId == request.auth.uid;
+
+      match /comments/{commentId} {
+        allow get: if isSignedIn() && isValidId(commentId);
+        allow list: if isSignedIn() && resource.data.authorId is string;
+        allow create: if isSignedIn() && isValidId(commentId) &&
+          incoming().authorId == request.auth.uid &&
+          incoming().keys().hasAll(['authorId', 'authorName', 'text', 'createdAt']) &&
+          incoming().keys().hasOnly(['authorId', 'authorName', 'text', 'createdAt']) &&
+          isValidTimestamp(incoming().createdAt) &&
+          isValidComment(incoming());
+        allow delete: if isSignedIn() && isValidId(commentId) && existing().authorId == request.auth.uid;
+      }
+
+      match /likes/{userId} {
+        allow get: if isSignedIn() && isValidId(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(userId) &&
+          incoming().userId == request.auth.uid &&
+          incoming().keys().hasAll(['userId', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'createdAt']) &&
+          isValidTimestamp(incoming().createdAt);
+        allow delete: if isOwner(userId) && isValidId(userId);
+      }
+    }
+
+    // ---- VYRA Market ----
+    match /marketAssets/{assetId} {
+      allow get: if isSignedIn() && isValidId(assetId);
+      allow list: if isSignedIn() && resource.data.licenseType in ['FREE_CC_BY', 'FREE_PERSONAL', 'COMMERCIAL_PAID'];
+
+      allow create: if isSignedIn() && isValidId(assetId) &&
+        incoming().creatorId == request.auth.uid &&
+        incoming().downloadsCount == 0 &&
+        incoming().ratingSum == 0 &&
+        incoming().ratingCount == 0 &&
+        incoming().keys().hasAll(['creatorId', 'creatorName', 'title', 'description', 'category', 'licenseType', 'priceLabel', 'version', 'downloadsCount', 'ratingSum', 'ratingCount', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['creatorId', 'creatorName', 'title', 'description', 'category', 'tags', 'licenseType', 'priceLabel', 'version', 'downloadsCount', 'ratingSum', 'ratingCount', 'payloadJson', 'createdAt', 'updatedAt']) &&
+        isValidTimestamp(incoming().createdAt) &&
+        isValidTimestamp(incoming().updatedAt) &&
+        isValidMarketAsset(incoming());
+
+      allow update: if isSignedIn() && isValidId(assetId) &&
+        isValidMarketAsset(incoming()) &&
+        incoming().creatorId == existing().creatorId &&
+        incoming().createdAt == existing().createdAt &&
+        isValidTimestamp(incoming().updatedAt) && (
+          (existing().creatorId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'category', 'tags', 'licenseType', 'priceLabel', 'version', 'payloadJson', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['downloadsCount', 'updatedAt']) &&
+            incoming().downloadsCount == existing().downloadsCount + 1) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['ratingSum', 'ratingCount', 'updatedAt']) &&
+            incoming().ratingCount == existing().ratingCount + 1 &&
+            incoming().ratingSum >= existing().ratingSum + 1 &&
+            incoming().ratingSum <= existing().ratingSum + 5)
+        );
+
+      allow delete: if isSignedIn() && isValidId(assetId) && existing().creatorId == request.auth.uid;
+    }
+
+    // ---- Collaborative Editing Workspaces ----
+    match /collabProjects/{projectId} {
+      allow get: if isSignedIn() && isValidId(projectId) && request.auth.uid in resource.data.memberUids;
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+      allow create: if isSignedIn() && isValidId(projectId) &&
+        incoming().ownerId == request.auth.uid &&
+        request.auth.uid in incoming().memberUids &&
+        incoming().keys().hasAll(['ownerId', 'ownerName', 'title', 'memberUids', 'version', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['ownerId', 'ownerName', 'title', 'description', 'memberUids', 'version', 'status', 'projectJson', 'createdAt', 'updatedAt']) &&
+        isValidTimestamp(incoming().createdAt) &&
+        isValidTimestamp(incoming().updatedAt) &&
+        isValidCollabProject(incoming());
+
+      allow update: if isSignedIn() && isValidId(projectId) &&
+        isValidCollabProject(incoming()) &&
+        request.auth.uid in existing().memberUids &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        isValidTimestamp(incoming().updatedAt) && (
+          (existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'memberUids', 'status', 'version', 'projectJson', 'updatedAt'])) ||
+          (existing().status != 'LOCKED' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['version', 'projectJson', 'updatedAt']) &&
+            incoming().version == existing().version + 1)
+        );
+
+      allow delete: if isSignedIn() && isValidId(projectId) && existing().ownerId == request.auth.uid;
+
+      match /comments/{commentId} {
+        allow get: if isSignedIn() && isValidId(commentId) && request.auth.uid in resource.data.memberUids;
+        allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+        allow create: if isSignedIn() && isValidId(commentId) &&
+          incoming().authorId == request.auth.uid &&
+          incoming().projectId == projectId &&
+          request.auth.uid in incoming().memberUids &&
+          incoming().keys().hasAll(['authorId', 'authorName', 'projectId', 'memberUids', 'timecodeMs', 'text', 'resolved', 'createdAt']) &&
+          incoming().keys().hasOnly(['authorId', 'authorName', 'projectId', 'memberUids', 'timecodeMs', 'text', 'resolved', 'createdAt']) &&
+          isValidTimestamp(incoming().createdAt) &&
+          isValidCollabComment(incoming());
+
+        allow update: if isSignedIn() && isValidId(commentId) &&
+          isValidCollabComment(incoming()) &&
+          request.auth.uid in existing().memberUids &&
+          incoming().authorId == existing().authorId &&
+          incoming().projectId == existing().projectId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['resolved']);
+
+        allow delete: if isSignedIn() && isValidId(commentId) && existing().authorId == request.auth.uid;
+      }
+    }
+
+    // ---- Moderation Reports (Create-only by reporter, never readable by arbitrary users) ----
+    match /reports/{reportId} {
+      allow create: if isSignedIn() && isValidId(reportId) &&
+        incoming().reporterId == request.auth.uid &&
+        incoming().keys().hasAll(['reporterId', 'targetType', 'targetId', 'reason', 'status', 'createdAt']) &&
+        incoming().keys().hasOnly(['reporterId', 'targetType', 'targetId', 'reason', 'status', 'createdAt']) &&
+        isValidTimestamp(incoming().createdAt) &&
+        isValidReport(incoming());
+    }
+  }
+}

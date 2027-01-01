@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public creator profile without PII (email kept strictly in Auth).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "bio": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "handle", "createdAt", "updatedAt"]
+    },
+    "CloudProject": {
+      "title": "CloudProject",
+      "description": "User's optional cloud-synced VYRA Studio project snapshot.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "resolution": { "type": "string" },
+        "fps": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "layerCount": { "type": "integer" },
+        "version": { "type": "integer" },
+        "shareEnabled": { "type": "boolean" },
+        "projectJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "resolution", "fps", "durationMs", "layerCount", "version", "shareEnabled", "projectJson", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Published creator edit, showcase, tutorial, or template post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "category": { "type": "string", "enum": ["EDIT", "SHOWCASE", "TUTORIAL", "EXPERIMENT", "TEMPLATE"] },
+        "styleTag": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "title", "caption", "category", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "CommunityComment": {
+      "title": "CommunityComment",
+      "description": "Comment on a community post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "text", "createdAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Per-user like marker doc under a community post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "MarketAsset": {
+      "title": "MarketAsset",
+      "description": "Creator-published marketplace asset (template, preset, LUT, node graph, effect).",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": { "type": "array" },
+        "licenseType": { "type": "string", "enum": ["FREE_CC_BY", "FREE_PERSONAL", "COMMERCIAL_PAID"] },
+        "priceLabel": { "type": "string" },
+        "version": { "type": "string" },
+        "downloadsCount": { "type": "integer" },
+        "ratingSum": { "type": "integer" },
+        "ratingCount": { "type": "integer" },
+        "payloadJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "creatorName", "title", "description", "category", "licenseType", "priceLabel", "version", "downloadsCount", "ratingSum", "ratingCount", "createdAt", "updatedAt"]
+    },
+    "CollabProject": {
+      "title": "CollabProject",
+      "description": "Collaborative editing workspace shared among invited member UIDs.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "version": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "REVIEW", "LOCKED"] },
+        "projectJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "memberUids", "version", "status", "createdAt", "updatedAt"]
+    },
+    "CollabComment": {
+      "title": "CollabComment",
+      "description": "Timecode-pinned review comment inside a collaborative project.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "projectId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "timecodeMs": { "type": "integer" },
+        "text": { "type": "string" },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "projectId", "memberUids", "timecodeMs", "text", "resolved", "createdAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "User-submitted moderation report.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["POST", "ASSET", "USER", "COMMENT"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Per-user block list entry.",
+      "type": "object",
+      "properties": {
+        "blockedUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUid", "createdAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Per-user bookmark/favorite entry.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["POST", "ASSET"] },
+        "title": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "itemType", "title", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "UserProfile" }, "description": "Public creator profiles (no PII)." },
+    "/users/{userId}/cloudProjects/{projectId}": { "schema": { "$ref": "CloudProject" }, "description": "Optional cloud project backups." },
+    "/users/{userId}/blockedUsers/{blockedUid}": { "schema": { "$ref": "BlockedUser" }, "description": "User's blocked creator list." },
+    "/users/{userId}/bookmarks/{itemId}": { "schema": { "$ref": "Bookmark" }, "description": "User's saved bookmarks & market favorites." },
+    "/communityPosts/{postId}": { "schema": { "$ref": "CommunityPost" }, "description": "Community feed posts." },
+    "/communityPosts/{postId}/comments/{commentId}": { "schema": { "$ref": "CommunityComment" }, "description": "Comments on community posts." },
+    "/communityPosts/{postId}/likes/{userId}": { "schema": { "$ref": "PostLike" }, "description": "Per-user likes on posts." },
+    "/marketAssets/{assetId}": { "schema": { "$ref": "MarketAsset" }, "description": "Marketplace assets." },
+    "/collabProjects/{projectId}": { "schema": { "$ref": "CollabProject" }, "description": "Collaborative workspaces." },
+    "/collabProjects/{projectId}/comments/{commentId}": { "schema": { "$ref": "CollabComment" }, "description": "Timeline-pinned collaboration comments." },
+    "/reports/{reportId}": { "schema": { "$ref": "ContentReport" }, "description": "Moderation reports submitted by users." }
+  }
+}

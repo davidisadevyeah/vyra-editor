@@ -1,0 +1,6 @@
+{
+  "name": "VYRA Studio",
+  "description": "Professional AI-powered video editing and motion graphics studio with multi-layer timeline, keyframe animation, effects, XML/AEP import, and VYRA AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

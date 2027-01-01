@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYRA Studio — Download for Android</title>
+  <meta name="description" content="Download VYRA Studio for Android: AI-powered motion graphics, multi-layer timeline editing, Auto Headbop beat sync, Panzoid 3D Hub, and pro VFX tools." />
+  <meta name="theme-color" content="#0A0B0E" />
+  <link rel="icon" type="image/jpeg" href="assets/ic_vyra_logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+  <div class="ambient-glow glow-violet" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="VYRA Studio Home">
+        <img src="assets/ic_vyra_logo.jpg" alt="VYRA Studio logo" class="brand-logo" />
+        <span class="brand-wordmark">VYRA <span class="brand-accent">STUDIO</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#styles">Style Lab</a>
+        <a href="#install">Install Guide</a>
+        <a href="https://github.com/davidisadevyeah/vyra-editor" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <a href="#download" class="btn btn-sm btn-primary">Download APK</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" id="release-dot"></span>
+            <span id="release-badge">Android 7.0+ · Checking latest release…</span>
+          </div>
+          <h1>Pro motion graphics &amp; beat-synced edits in your pocket.</h1>
+          <p class="hero-subtitle">
+            Multi-layer timeline compositing, one-click <strong>Auto Headbop</strong> music sync,
+            <strong>VYRA AI</strong> editing commands, <strong>Panzoid 3D</strong> templates, and a full
+            mobile VFX studio — exported as real editable projects.
+          </p>
+
+          <div class="cta-row" id="download">
+            <a id="primary-download-btn" href="https://github.com/davidisadevyeah/vyra-editor/releases" class="btn btn-lg btn-primary" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="primary-download-label">Open Releases</span>
+            </a>
+            <a href="https://github.com/davidisadevyeah/vyra-editor/actions" class="btn btn-lg btn-secondary" target="_blank" rel="noopener noreferrer">
+              CI Build Artifacts
+            </a>
+          </div>
+
+          <div class="release-meta-card" id="release-meta" aria-live="polite">
+            <div class="meta-item">
+              <span class="meta-label">Version</span>
+              <span class="meta-value mono" id="meta-version">v1.0</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-item">
+              <span class="meta-label">Compatibility</span>
+              <span class="meta-value">Android 7.0+ (API 24)</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-item">
+              <span class="meta-label">Build</span>
+              <span class="meta-value mono" id="meta-size">Checking GitHub…</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-item">
+              <span class="meta-label">Package</span>
+              <span class="meta-value mono meta-pkg">com.aistudio.vyrastudio.kxmpvr</span>
+            </div>
+          </div>
+
+          <p class="release-note-line" id="release-status-note">
+            Download links pull directly from the official
+            <a href="https://github.com/davidisadevyeah/vyra-editor/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+            page for <code>davidisadevyeah/vyra-editor</code>.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="assets/img_vyra_hero.jpg" alt="VYRA Studio mobile motion graphics preview artwork" class="hero-img" />
+            <div class="hero-frame-overlay">
+              <div class="track-strip" aria-hidden="true">
+                <span class="track track-video">VIDEO · 60 FPS</span>
+                <span class="track track-audio">BASS · SYNC</span>
+                <span class="track track-text">3D TITLE</span>
+                <span class="track track-fx">HEADBOP FX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Builds Strip -->
+    <section class="builds-section" id="all-builds" hidden>
+      <div class="container">
+        <div class="section-header-inline">
+          <h2>Available APK Downloads</h2>
+          <span class="mono muted" id="release-date-label"></span>
+        </div>
+        <div class="builds-grid" id="builds-grid"></div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Full Creative Suite</span>
+          <h2>Everything inside VYRA Studio</h2>
+          <p>Designed for fast mobile edits without stripping away desktop-grade control.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card accent-cyan">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Auto Headbop Generator</h3>
+            <p>Import clips and music, detect BPM, kicks, bass hits, and drops, and build a non-repetitive beat-synced edit across 11 preset categories — saved as an editable timeline.</p>
+          </article>
+
+          <article class="feature-card accent-violet">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="5" rx="1"/><rect x="2" y="11" width="14" height="4" rx="1"/><rect x="2" y="17" width="18" height="3" rx="1"/></svg>
+            </div>
+            <h3>Multi-Layer Timeline</h3>
+            <p>Edit video, audio, image, text, shape, solid, and 3D layers with keyframes, custom easing curves, ripple editing, split/duplicate tools, and undo/redo history.</p>
+          </article>
+
+          <article class="feature-card accent-magenta">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Panzoid 3D Hub</h3>
+            <p>Browse and import 3D intros, watermarks, logos, and text animations, then customize extrusion, lighting, materials, reflections, glow, and camera motion directly.</p>
+          </article>
+
+          <article class="feature-card accent-emerald">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+            </div>
+            <h3>VYRA AI Assistant</h3>
+            <p>Give natural-language instructions in English or Romanian to generate multi-step edits, match reference styles, and apply reversible project changes.</p>
+          </article>
+
+          <article class="feature-card accent-amber">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/></svg>
+            </div>
+            <h3>Color, VFX &amp; Nodes</h3>
+            <p>Includes Color Lab with custom <code>.cube</code> LUTs, Green Screen chroma keying, Node Compositor, Motion Tracker, Roto Studio, Velocity curves, and Audio Studio.</p>
+          </article>
+
+          <article class="feature-card accent-blue">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            </div>
+            <h3>Import, Backup &amp; Sync</h3>
+            <p>Import Alight Motion XML and After Effects interchange files, save local backups automatically, or sign in with Google for cloud backup and collaboration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Style Lab Showcase -->
+    <section class="section section-alt" id="styles">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">VYRA Style Lab</span>
+          <h2>Reference-driven editing moods</h2>
+          <p>Analyze real frames from your own reference clips to build reusable velocity, color, and effect profiles.</p>
+        </div>
+
+        <div class="styles-grid">
+          <article class="style-card">
+            <img src="assets/img_style_montagem.jpg" alt="Montagem style preview" loading="lazy" />
+            <div class="style-body">
+              <span class="pill pill-cyan">High Energy</span>
+              <h3>Montagem Beat Sync</h3>
+              <p>Punchy bass zooms, rapid velocity dips, chromatic impacts, and crisp flash hits aligned to every drop.</p>
+            </div>
+          </article>
+          <article class="style-card">
+            <img src="assets/img_style_imitadora.jpg" alt="Imitadora style preview" loading="lazy" />
+            <div class="style-body">
+              <span class="pill pill-violet">Flow &amp; Glow</span>
+              <h3>Imitadora Smooth</h3>
+              <p>Fluid eased camera pans, optical glow halos, directional blur transitions, and balanced highlight roll-off.</p>
+            </div>
+          </article>
+          <article class="style-card">
+            <img src="assets/img_style_raya.jpg" alt="Raya style preview" loading="lazy" />
+            <div class="style-body">
+              <span class="pill pill-magenta">Cinematic</span>
+              <h3>Raya Atmosphere</h3>
+              <p>Warm halation, film grain, subtle camera drift, and graded contrast crafted for story-driven edits.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Guide -->
+    <section class="section" id="install">
+      <div class="container install-wrap">
+        <div class="section-head">
+          <span class="section-kicker">Quick Setup</span>
+          <h2>How to install the APK</h2>
+          <p>Works on Android phones and tablets running Android 7.0 (API 24) or newer.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Install source">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="release">From Releases</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="actions">From CI Artifacts</button>
+        </div>
+
+        <div class="steps-panel active" id="tab-release" role="tabpanel">
+          <ol class="steps-list">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong>Download the APK</strong>
+                <p>Tap <strong>Download APK</strong> above to grab the latest <code>vyra-studio-*.apk</code> published on GitHub Releases.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong>Allow install from your browser</strong>
+                <p>If Android prompts you, enable <em>Install unknown apps</em> for your browser or file manager in Settings.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong>Open &amp; start editing</strong>
+                <p>Install the package and launch VYRA Studio. Offline local editing works immediately — Google Sign-In is only needed for cloud sync, community, and collaboration.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="steps-panel" id="tab-actions" role="tabpanel">
+          <ol class="steps-list">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong>Open GitHub Actions</strong>
+                <p>Visit the <a href="https://github.com/davidisadevyeah/vyra-editor/actions" target="_blank" rel="noopener noreferrer">Actions tab</a> and select the newest green <strong>Android CI Build</strong> run.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong>Download the artifact ZIP</strong>
+                <p>Scroll down to <strong>Artifacts</strong> and download <code>vyra-studio-debug-apk</code> (requires being signed into GitHub).</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong>Unzip and install</strong>
+                <p>Extract <code>app-debug.apk</code> from the ZIP archive and tap it on your Android device to install.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/ic_vyra_logo.jpg" alt="" class="brand-logo-sm" aria-hidden="true" />
+        <span>VYRA Studio · Android</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/davidisadevyeah/vyra-editor" target="_blank" rel="noopener noreferrer">Source Code</a>
+        <a href="https://github.com/davidisadevyeah/vyra-editor/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/davidisadevyeah/vyra-editor/actions" target="_blank" rel="noopener noreferrer">Build Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

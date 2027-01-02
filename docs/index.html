@@ -2,303 +2,595 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VYRA Studio — Download for Android</title>
-  <meta name="description" content="Download VYRA Studio for Android: AI-powered motion graphics, multi-layer timeline editing, Auto Headbop beat sync, Panzoid 3D Hub, and pro VFX tools." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VYRA Studio Web — Video &amp; Motion Graphics Editor</title>
   <meta name="theme-color" content="#0A0B0E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VYRA Studio" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/ic_vyra_logo.jpg" />
   <link rel="icon" type="image/jpeg" href="assets/ic_vyra_logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
-  <div class="ambient-glow glow-violet" aria-hidden="true"></div>
+  <!-- Home Page View -->
+  <section id="home-view" class="home-view">
+    <div class="home-glow home-glow-cyan" aria-hidden="true"></div>
+    <div class="home-glow home-glow-violet" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="VYRA Studio Home">
-        <img src="assets/ic_vyra_logo.jpg" alt="VYRA Studio logo" class="brand-logo" />
-        <span class="brand-wordmark">VYRA <span class="brand-accent">STUDIO</span></span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features">Features</a>
-        <a href="#styles">Style Lab</a>
-        <a href="#install">Install Guide</a>
-        <a href="https://github.com/davidisadevyeah/vyra-editor" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
-      <a href="#download" class="btn btn-sm btn-primary">Download APK</a>
+    <header class="home-header">
+      <div class="home-container home-nav">
+        <div class="home-brand">
+          <img src="assets/ic_vyra_logo.jpg" alt="VYRA Studio" class="home-logo" />
+          <span class="brand-name">VYRA <span class="cyan">STUDIO</span></span>
+        </div>
+        <nav class="home-links" aria-label="Home navigation">
+          <a href="#home-projects">Projects</a>
+          <a href="#home-styles">Style Lab</a>
+          <a href="#home-tools">Tools</a>
+          <a href="download.html">Download</a>
+        </nav>
+        <div class="home-nav-actions">
+          <button id="home-btn-editor" class="btn-secondary">Open Editor</button>
+          <button id="home-btn-new" class="btn-primary">+ New Project</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="home-container home-main">
+      <!-- Hero Banner -->
+      <div class="home-hero">
+        <img src="assets/img_vyra_hero.jpg" alt="VYRA Studio motion graphics preview" class="home-hero-bg" />
+        <div class="home-hero-scrim"></div>
+        <div class="home-hero-content">
+          <span class="home-eyebrow">VYRA Studio Web · Runs locally in your browser</span>
+          <h1>Create beat-synced motion graphics anywhere.</h1>
+          <p>Multi-layer timeline, keyframes, live FX, Web Audio beat detection, and one-click <strong>Auto Headbop</strong> — zero uploads, zero installs.</p>
+          <div class="home-hero-actions">
+            <button id="home-cta-new" class="btn-primary btn-lg">+ New Project</button>
+            <button id="home-cta-headbop" class="btn-accent btn-lg">⚡ Auto Headbop</button>
+            <button id="home-cta-demo" class="btn-secondary btn-lg">Try Demo Scene</button>
+            <a href="download.html" class="btn-ghost btn-lg" style="text-decoration:none;display:inline-flex;align-items:center">Download</a>
+            <button id="home-cta-open" class="btn-ghost btn-lg">Open JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Projects -->
+      <section class="home-section" id="home-projects">
+        <div class="home-section-head">
+          <div>
+            <h2>Recent Projects</h2>
+            <p class="muted small">Saved automatically in your browser storage. Click any project to continue editing.</p>
+          </div>
+          <button id="home-projects-new" class="btn-sm btn-primary-soft">+ New</button>
+        </div>
+        <div id="home-projects-grid" class="home-projects-grid"></div>
+      </section>
+
+      <!-- Style Lab Quick Launch -->
+      <section class="home-section" id="home-styles">
+        <div class="home-section-head">
+          <div>
+            <h2>Style Lab Presets</h2>
+            <p class="muted small">Launch straight into Auto Headbop with a signature editing mood pre-selected.</p>
+          </div>
+        </div>
+        <div class="home-styles-grid">
+          <button class="home-style-card" data-home-style="brazilian_funk">
+            <img src="assets/img_style_montagem.jpg" alt="Montagem Beat Sync preview" />
+            <div class="home-style-body">
+              <span class="home-pill pill-cyan">High Energy</span>
+              <strong>Montagem Beat Sync</strong>
+              <span class="muted small">Brazilian Funk · Hard bass zooms &amp; drop flashes</span>
+            </div>
+          </button>
+          <button class="home-style-card" data-home-style="smooth">
+            <img src="assets/img_style_imitadora.jpg" alt="Imitadora Smooth preview" />
+            <div class="home-style-body">
+              <span class="home-pill pill-violet">Flow &amp; Glow</span>
+              <strong>Imitadora Smooth</strong>
+              <span class="muted small">Smooth · Fluid eased drift &amp; soft glow halos</span>
+            </div>
+          </button>
+          <button class="home-style-card" data-home-style="cinematic">
+            <img src="assets/img_style_raya.jpg" alt="Raya Atmosphere preview" />
+            <div class="home-style-body">
+              <span class="home-pill pill-magenta">Cinematic</span>
+              <strong>Raya Atmosphere</strong>
+              <span class="muted small">Cinematic · Warm halation &amp; film pacing</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Studio Tools -->
+      <section class="home-section" id="home-tools">
+        <div class="home-section-head">
+          <div>
+            <h2>Studio Tools</h2>
+            <p class="muted small">Jump directly to any workspace panel inside the editor.</p>
+          </div>
+        </div>
+        <div class="home-tools-grid">
+          <button class="home-tool-card" data-open-side="media" data-open-insp="transform">
+            <span class="home-tool-ico">▣</span>
+            <strong>Media Bin</strong>
+            <span class="muted small">Import video, image &amp; audio</span>
+          </button>
+          <button class="home-tool-card" data-open-side="headbop" data-open-insp="transform">
+            <span class="home-tool-ico">⚡</span>
+            <strong>Auto Headbop</strong>
+            <span class="muted small">11 beat-sync preset styles</span>
+          </button>
+          <button class="home-tool-card" data-open-side="create" data-open-insp="transform">
+            <span class="home-tool-ico">T</span>
+            <strong>Titles &amp; Shapes</strong>
+            <span class="muted small">Add text, glow shapes &amp; solids</span>
+          </button>
+          <button class="home-tool-card" data-open-side="media" data-open-insp="effects">
+            <span class="home-tool-ico">✦</span>
+            <strong>Effects Lab</strong>
+            <span class="muted small">RGB split, glow, blur &amp; shake</span>
+          </button>
+          <button class="home-tool-card" data-open-side="media" data-open-insp="keyframes">
+            <span class="home-tool-ico">◆</span>
+            <strong>Keyframes</strong>
+            <span class="muted small">Custom easing &amp; motion curves</span>
+          </button>
+          <button class="home-tool-card" id="home-tool-export">
+            <span class="home-tool-ico">⇩</span>
+            <strong>Export Video</strong>
+            <span class="muted small">Render MP4/WebM in browser</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <div class="home-container home-footer-inner">
+        <div class="home-brand">
+          <img src="assets/ic_vyra_logo.jpg" alt="" class="home-logo-sm" aria-hidden="true" />
+          <span class="muted small">VYRA Studio · Local browser editing &amp; project workspace</span>
+        </div>
+        <a href="download.html" class="cyan small" style="text-decoration:none;font-weight:600">Download Page →</a>
+      </div>
+    </footer>
+  </section>
+
+  <div class="app-shell" id="editor-view" hidden>
+    <!-- Top Studio Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-go-home" class="icon-btn" title="Back to Home Page" aria-label="Home">⌂</button>
+        <img src="assets/ic_vyra_logo.jpg" alt="VYRA Studio" class="logo" />
+        <div class="brand-stack">
+          <span class="brand-name">VYRA <span class="cyan">STUDIO</span></span>
+          <input id="project-name" class="project-name-input" type="text" value="Untitled Edit" aria-label="Project name" />
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <select id="aspect-select" class="select-compact" aria-label="Canvas aspect ratio">
+          <option value="9:16">9:16 (1080×1920)</option>
+          <option value="16:9" selected>16:9 (1920×1080)</option>
+          <option value="1:1">1:1 (1080×1080)</option>
+          <option value="4:5">4:5 (1080×1350)</option>
+        </select>
+        <button id="btn-undo" class="icon-btn" title="Undo (Ctrl+Z)" disabled>↶</button>
+        <button id="btn-redo" class="icon-btn" title="Redo (Ctrl+Y)" disabled>↷</button>
+        <button id="btn-save-json" class="btn-ghost" title="Download project JSON">Save JSON</button>
+        <button id="btn-load-json" class="btn-ghost" title="Open project JSON">Open JSON</button>
+        <input id="file-json" type="file" accept=".json,application/json" hidden />
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-headbop-tab" class="btn-accent" title="Open Auto Headbop">⚡ Auto Headbop</button>
+        <button id="btn-export" class="btn-primary">Export Video</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Left Tool Dock -->
+      <aside class="sidebar-left">
+        <div class="side-tabs" role="tablist">
+          <button class="side-tab active" data-side="media" role="tab">Media</button>
+          <button class="side-tab" data-side="headbop" role="tab">Headbop</button>
+          <button class="side-tab" data-side="create" role="tab">Create</button>
+        </div>
+
+        <!-- Media Bin -->
+        <div class="side-panel active" id="side-media">
+          <div class="dropzone" id="dropzone">
+            <strong>Drop videos, images, or music</strong>
+            <span>or click below to import locally</span>
+            <div class="import-btns">
+              <button id="btn-import-visual" class="btn-sm btn-primary-soft">+ Video / Image</button>
+              <button id="btn-import-audio" class="btn-sm btn-secondary">+ Music / Audio</button>
+            </div>
+            <input id="file-visual" type="file" accept="video/*,image/*" multiple hidden />
+            <input id="file-audio" type="file" accept="audio/*" hidden />
+          </div>
+
+          <div class="panel-label">
+            <span>Project Media</span>
+            <span id="media-count" class="mono muted">0</span>
+          </div>
+          <div id="media-list" class="media-list">
+            <div class="empty-hint">Import clips or music — everything runs locally in your browser with zero uploads.</div>
+          </div>
+
+          <div class="audio-info" id="audio-info" hidden>
+            <div class="audio-row">
+              <strong id="audio-name">Track</strong>
+              <span id="audio-bpm" class="badge-cyan mono">-- BPM</span>
+            </div>
+            <div class="muted small" id="audio-stats">0 beats · 0 drops</div>
+          </div>
+        </div>
+
+        <!-- Auto Headbop Generator -->
+        <div class="side-panel" id="side-headbop">
+          <div class="hb-hero">
+            <h3>AUTO HEADBOP</h3>
+            <p>Beat-synced zooms, shakes, RGB splits, flashes &amp; cuts from your music.</p>
+          </div>
+
+          <label class="field-label" for="hb-style">Style Preset (11 categories)</label>
+          <select id="hb-style" class="input-full">
+            <option value="soft">Soft — Gentle Drift</option>
+            <option value="smooth">Smooth — Fluid Flow</option>
+            <option value="aggressive">Aggressive — Hard Hits</option>
+            <option value="fast">Fast — Rapid Cuts</option>
+            <option value="cinematic">Cinematic — Film Halation</option>
+            <option value="funk">Funk — Bounce Groove</option>
+            <option value="phonk" selected>Phonk — Drift Bass</option>
+            <option value="brazilian_funk">Brazilian Funk — Montagem</option>
+            <option value="velocity">Velocity — Pulse Surge</option>
+            <option value="glitch">Glitch — RGB Shatter</option>
+            <option value="experimental">Experimental — Chaos Warp</option>
+          </select>
+
+          <label class="field-label" for="hb-hook">Title Hook Text</label>
+          <input id="hb-hook" class="input-full" type="text" value="VYRA EDIT" maxlength="32" />
+
+          <label class="field-label">Manual BPM (if no music loaded): <span id="hb-bpm-val" class="mono cyan">132</span></label>
+          <input id="hb-bpm" type="range" min="70" max="185" value="132" />
+
+          <label class="field-label">Intensity: <span id="hb-intensity-val" class="mono cyan">85%</span></label>
+          <input id="hb-intensity" type="range" min="20" max="150" value="85" />
+
+          <label class="field-label">Smoothness: <span id="hb-smooth-val" class="mono cyan">45%</span></label>
+          <input id="hb-smooth" type="range" min="0" max="100" value="45" />
+
+          <label class="check-row">
+            <input id="hb-bass-only" type="checkbox" />
+            <span>Sync to bass kicks &amp; drops only</span>
+          </label>
+
+          <button id="btn-generate-hb" class="btn-primary full-w">⚡ GENERATE HEADBOP</button>
+
+          <div class="hb-quick-grid">
+            <button class="btn-sm btn-secondary" data-hb-act="stronger">Stronger</button>
+            <button class="btn-sm btn-secondary" data-hb-act="smoother">Smoother</button>
+            <button class="btn-sm btn-secondary" data-hb-act="moreMove">More Move</button>
+            <button class="btn-sm btn-secondary" data-hb-act="lessMove">Less Move</button>
+            <button class="btn-sm btn-secondary" data-hb-act="cycleStyle">Change Style</button>
+            <button class="btn-sm btn-secondary" data-hb-act="regen">Regenerate</button>
+          </div>
+
+          <div id="hb-report" class="hb-report" hidden></div>
+        </div>
+
+        <!-- Create Layers -->
+        <div class="side-panel" id="side-create">
+          <div class="panel-label"><span>Add Layer at Playhead</span></div>
+          <div class="create-grid">
+            <button class="create-card" data-add="text">
+              <span class="create-ico">T</span>
+              <strong>Text Title</strong>
+              <span class="muted small">Animated title</span>
+            </button>
+            <button class="create-card" data-add="shape">
+              <span class="create-ico">◆</span>
+              <strong>Shape</strong>
+              <span class="muted small">Card / glow ring</span>
+            </button>
+            <button class="create-card" data-add="solid">
+              <span class="create-ico">■</span>
+              <strong>Color Solid</strong>
+              <span class="muted small">Backdrop layer</span>
+            </button>
+            <button class="create-card" data-add="demo">
+              <span class="create-ico">✦</span>
+              <strong>Demo Scene</strong>
+              <span class="muted small">Try instantly</span>
+            </button>
+          </div>
+          <div class="panel-label" style="margin-top:16px"><span>Composition</span></div>
+          <label class="field-label">Duration (seconds): <span id="comp-dur-val" class="mono cyan">12s</span></label>
+          <input id="comp-dur" type="range" min="3" max="120" value="12" />
+          <label class="field-label" for="comp-bg">Background Color</label>
+          <input id="comp-bg" type="color" value="#07090F" class="color-input" />
+        </div>
+      </aside>
+
+      <!-- Center Preview Stage -->
+      <main class="stage">
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="preview-canvas" width="1280" height="720"></canvas>
+          <div class="canvas-hud">
+            <span id="hud-res" class="mono">1920×1080 · 30fps</span>
+            <span id="hud-layer" class="mono muted">No layer selected</span>
+          </div>
+        </div>
+
+        <div class="transport">
+          <div class="transport-group">
+            <button id="btn-to-start" class="icon-btn" title="Jump to start">⏮</button>
+            <button id="btn-prev-frame" class="icon-btn" title="Step back">◀</button>
+            <button id="btn-play" class="play-btn" title="Play / Pause (Space)">▶</button>
+            <button id="btn-next-frame" class="icon-btn" title="Step forward">▶|</button>
+            <span id="timecode" class="timecode mono">00:00.00 / 00:12.00</span>
+          </div>
+          <div class="transport-group">
+            <label class="muted small" for="preview-mute">Mute</label>
+            <input id="preview-mute" type="checkbox" />
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Inspector -->
+      <aside class="sidebar-right">
+        <div class="side-tabs" role="tablist">
+          <button class="side-tab active" data-insp="transform" role="tab">Transform</button>
+          <button class="side-tab" data-insp="effects" role="tab">Effects</button>
+          <button class="side-tab" data-insp="keyframes" role="tab">Keyframes</button>
+        </div>
+
+        <div id="insp-empty" class="empty-hint inspector-empty">
+          Select a layer on the timeline to edit transform, text, colors, effects, and keyframes.
+        </div>
+
+        <div id="insp-content" hidden>
+          <!-- Transform -->
+          <div class="insp-panel active" id="insp-transform">
+            <label class="field-label" for="prop-name">Layer Name</label>
+            <input id="prop-name" class="input-full" type="text" />
+
+            <div id="text-props-box" hidden>
+              <label class="field-label" for="prop-text">Text</label>
+              <input id="prop-text" class="input-full" type="text" />
+              <div class="row-2">
+                <div>
+                  <label class="field-label" for="prop-font-size">Size</label>
+                  <input id="prop-font-size" class="input-full" type="number" min="16" max="260" value="96" />
+                </div>
+                <div>
+                  <label class="field-label" for="prop-color">Color</label>
+                  <input id="prop-color" class="color-input" type="color" value="#00E5FF" />
+                </div>
+              </div>
+              <label class="field-label" for="prop-stroke">Outline Color</label>
+              <input id="prop-stroke" class="color-input" type="color" value="#000000" />
+            </div>
+
+            <div id="solid-props-box" hidden>
+              <label class="field-label" for="prop-fill">Fill Color</label>
+              <input id="prop-fill" class="color-input" type="color" value="#8B5CF6" />
+              <label class="field-label" for="prop-shape-kind">Shape Type</label>
+              <select id="prop-shape-kind" class="input-full">
+                <option value="rect">Rounded Card</option>
+                <option value="circle">Circle / Ring</option>
+                <option value="diamond">Diamond</option>
+              </select>
+            </div>
+
+            <div class="prop-slider">
+              <div class="prop-head"><span>Position X</span><span id="val-x" class="mono">0</span></div>
+              <input id="prop-x" type="range" min="-100" max="100" step="1" value="0" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Position Y</span><span id="val-y" class="mono">0</span></div>
+              <input id="prop-y" type="range" min="-100" max="100" step="1" value="0" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Scale</span><span id="val-scale" class="mono">100%</span></div>
+              <input id="prop-scale" type="range" min="10" max="300" step="1" value="100" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Rotation</span><span id="val-rot" class="mono">0°</span></div>
+              <input id="prop-rot" type="range" min="-180" max="180" step="1" value="0" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Opacity</span><span id="val-opacity" class="mono">100%</span></div>
+              <input id="prop-opacity" type="range" min="0" max="100" step="1" value="100" />
+            </div>
+
+            <label class="field-label" for="prop-blend">Blend Mode</label>
+            <select id="prop-blend" class="input-full">
+              <option value="source-over">Normal</option>
+              <option value="screen">Screen</option>
+              <option value="lighter">Additive Glow</option>
+              <option value="multiply">Multiply</option>
+              <option value="overlay">Overlay</option>
+            </select>
+
+            <div class="row-2" style="margin-top:10px">
+              <div>
+                <label class="field-label" for="prop-start">Start (s)</label>
+                <input id="prop-start" class="input-full mono" type="number" step="0.1" min="0" />
+              </div>
+              <div>
+                <label class="field-label" for="prop-dur">Duration (s)</label>
+                <input id="prop-dur" class="input-full mono" type="number" step="0.1" min="0.2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Effects -->
+          <div class="insp-panel" id="insp-effects">
+            <div class="prop-slider">
+              <div class="prop-head"><span>Brightness</span><span id="val-fx-bright" class="mono">100%</span></div>
+              <input id="fx-bright" type="range" min="20" max="200" value="100" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Contrast</span><span id="val-fx-contrast" class="mono">100%</span></div>
+              <input id="fx-contrast" type="range" min="20" max="220" value="100" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Saturation</span><span id="val-fx-sat" class="mono">100%</span></div>
+              <input id="fx-sat" type="range" min="0" max="260" value="100" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Hue Shift</span><span id="val-fx-hue" class="mono">0°</span></div>
+              <input id="fx-hue" type="range" min="-180" max="180" value="0" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Blur</span><span id="val-fx-blur" class="mono">0px</span></div>
+              <input id="fx-blur" type="range" min="0" max="24" step="0.5" value="0" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>RGB Split</span><span id="val-fx-rgb" class="mono">0</span></div>
+              <input id="fx-rgb" type="range" min="0" max="30" step="1" value="0" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Glow / Halation</span><span id="val-fx-glow" class="mono">0%</span></div>
+              <input id="fx-glow" type="range" min="0" max="100" value="0" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Vignette</span><span id="val-fx-vignette" class="mono">0%</span></div>
+              <input id="fx-vignette" type="range" min="0" max="100" value="0" />
+            </div>
+            <div class="prop-slider">
+              <div class="prop-head"><span>Shake</span><span id="val-fx-shake" class="mono">0</span></div>
+              <input id="fx-shake" type="range" min="0" max="40" value="0" />
+            </div>
+            <button id="btn-reset-fx" class="btn-sm btn-secondary full-w" style="margin-top:8px">Reset Effects</button>
+          </div>
+
+          <!-- Keyframes -->
+          <div class="insp-panel" id="insp-keyframes">
+            <label class="field-label" for="kf-prop">Property</label>
+            <select id="kf-prop" class="input-full">
+              <option value="scale">Scale</option>
+              <option value="x">Position X</option>
+              <option value="y">Position Y</option>
+              <option value="rotation">Rotation</option>
+              <option value="opacity">Opacity</option>
+            </select>
+            <label class="field-label" for="kf-ease">Easing Curve</label>
+            <select id="kf-ease" class="input-full">
+              <option value="easeOut">Ease Out (Snap)</option>
+              <option value="easeInOut">Ease In-Out (Smooth)</option>
+              <option value="easeIn">Ease In</option>
+              <option value="linear">Linear</option>
+              <option value="punch">Punch (Back Out)</option>
+            </select>
+            <button id="btn-add-kf" class="btn-sm btn-primary-soft full-w">+ Add Keyframe at Playhead</button>
+            <div id="kf-list" class="kf-list"></div>
+          </div>
+        </div>
+      </aside>
     </div>
-  </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="status-dot" id="release-dot"></span>
-            <span id="release-badge">Android 7.0+ · Checking latest release…</span>
-          </div>
-          <h1>Pro motion graphics &amp; beat-synced edits in your pocket.</h1>
-          <p class="hero-subtitle">
-            Multi-layer timeline compositing, one-click <strong>Auto Headbop</strong> music sync,
-            <strong>VYRA AI</strong> editing commands, <strong>Panzoid 3D</strong> templates, and a full
-            mobile VFX studio — exported as real editable projects.
-          </p>
-
-          <div class="cta-row" id="download">
-            <a id="primary-download-btn" href="https://github.com/davidisadevyeah/vyra-editor/releases" class="btn btn-lg btn-primary" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span id="primary-download-label">Open Releases</span>
-            </a>
-            <a href="https://github.com/davidisadevyeah/vyra-editor/actions" class="btn btn-lg btn-secondary" target="_blank" rel="noopener noreferrer">
-              CI Build Artifacts
-            </a>
-          </div>
-
-          <div class="release-meta-card" id="release-meta" aria-live="polite">
-            <div class="meta-item">
-              <span class="meta-label">Version</span>
-              <span class="meta-value mono" id="meta-version">v1.0</span>
-            </div>
-            <div class="meta-divider"></div>
-            <div class="meta-item">
-              <span class="meta-label">Compatibility</span>
-              <span class="meta-value">Android 7.0+ (API 24)</span>
-            </div>
-            <div class="meta-divider"></div>
-            <div class="meta-item">
-              <span class="meta-label">Build</span>
-              <span class="meta-value mono" id="meta-size">Checking GitHub…</span>
-            </div>
-            <div class="meta-divider"></div>
-            <div class="meta-item">
-              <span class="meta-label">Package</span>
-              <span class="meta-value mono meta-pkg">com.aistudio.vyrastudio.kxmpvr</span>
-            </div>
-          </div>
-
-          <p class="release-note-line" id="release-status-note">
-            Download links pull directly from the official
-            <a href="https://github.com/davidisadevyeah/vyra-editor/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
-            page for <code>davidisadevyeah/vyra-editor</code>.
-          </p>
+    <!-- Bottom Multi-Layer Timeline -->
+    <section class="timeline-shell">
+      <div class="timeline-toolbar">
+        <div class="tl-tools">
+          <button id="btn-split" class="btn-sm btn-secondary" title="Split selected layer at playhead (S)">✂ Split</button>
+          <button id="btn-dup" class="btn-sm btn-secondary" title="Duplicate selected layer">⧉ Duplicate</button>
+          <button id="btn-up" class="btn-sm btn-secondary" title="Move layer up">↑</button>
+          <button id="btn-down" class="btn-sm btn-secondary" title="Move layer down">↓</button>
+          <button id="btn-del" class="btn-sm btn-danger" title="Delete selected layer">🗑 Delete</button>
         </div>
+        <div class="tl-zoom">
+          <span class="muted small">Zoom</span>
+          <input id="tl-zoom" type="range" min="40" max="240" value="100" />
+        </div>
+      </div>
 
-        <div class="hero-visual">
-          <div class="hero-frame">
-            <img src="assets/img_vyra_hero.jpg" alt="VYRA Studio mobile motion graphics preview artwork" class="hero-img" />
-            <div class="hero-frame-overlay">
-              <div class="track-strip" aria-hidden="true">
-                <span class="track track-video">VIDEO · 60 FPS</span>
-                <span class="track track-audio">BASS · SYNC</span>
-                <span class="track track-text">3D TITLE</span>
-                <span class="track track-fx">HEADBOP FX</span>
-              </div>
-            </div>
-          </div>
+      <div class="timeline-scroll" id="timeline-scroll">
+        <div class="timeline-canvas-area" id="timeline-area">
+          <div class="tl-ruler" id="tl-ruler"></div>
+          <div class="tl-beats" id="tl-beats"></div>
+          <div class="tl-tracks" id="tl-tracks"></div>
+          <div class="tl-playhead" id="tl-playhead"></div>
         </div>
       </div>
     </section>
+  </div>
 
-    <!-- All Builds Strip -->
-    <section class="builds-section" id="all-builds" hidden>
-      <div class="container">
-        <div class="section-header-inline">
-          <h2>Available APK Downloads</h2>
-          <span class="mono muted" id="release-date-label"></span>
-        </div>
-        <div class="builds-grid" id="builds-grid"></div>
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="export-modal" hidden>
+    <div class="modal-card">
+      <h3>Export Video</h3>
+      <p class="muted small">Renders your timeline directly in the browser using Canvas + Web Audio + MediaRecorder. Nothing leaves your device.</p>
+
+      <label class="field-label" for="exp-fps">Frame Rate</label>
+      <select id="exp-fps" class="input-full">
+        <option value="24">24 FPS (Film)</option>
+        <option value="30" selected>30 FPS (Standard)</option>
+        <option value="60">60 FPS (Smooth)</option>
+      </select>
+
+      <label class="field-label" for="exp-bitrate">Quality Bitrate</label>
+      <select id="exp-bitrate" class="input-full">
+        <option value="4000000">4 Mbps (Compact)</option>
+        <option value="8000000" selected>8 Mbps (HD Recommended)</option>
+        <option value="16000000">16 Mbps (High Quality)</option>
+      </select>
+
+      <div class="progress-wrap" id="exp-progress-wrap" hidden>
+        <div class="progress-bar"><div class="progress-fill" id="exp-progress-fill"></div></div>
+        <span id="exp-progress-text" class="mono small">Rendering… 0%</span>
       </div>
-    </section>
 
-    <!-- Features Section -->
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">Full Creative Suite</span>
-          <h2>Everything inside VYRA Studio</h2>
-          <p>Designed for fast mobile edits without stripping away desktop-grade control.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card accent-cyan">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-            <h3>Auto Headbop Generator</h3>
-            <p>Import clips and music, detect BPM, kicks, bass hits, and drops, and build a non-repetitive beat-synced edit across 11 preset categories — saved as an editable timeline.</p>
-          </article>
-
-          <article class="feature-card accent-violet">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="5" rx="1"/><rect x="2" y="11" width="14" height="4" rx="1"/><rect x="2" y="17" width="18" height="3" rx="1"/></svg>
-            </div>
-            <h3>Multi-Layer Timeline</h3>
-            <p>Edit video, audio, image, text, shape, solid, and 3D layers with keyframes, custom easing curves, ripple editing, split/duplicate tools, and undo/redo history.</p>
-          </article>
-
-          <article class="feature-card accent-magenta">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-            </div>
-            <h3>Panzoid 3D Hub</h3>
-            <p>Browse and import 3D intros, watermarks, logos, and text animations, then customize extrusion, lighting, materials, reflections, glow, and camera motion directly.</p>
-          </article>
-
-          <article class="feature-card accent-emerald">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
-            </div>
-            <h3>VYRA AI Assistant</h3>
-            <p>Give natural-language instructions in English or Romanian to generate multi-step edits, match reference styles, and apply reversible project changes.</p>
-          </article>
-
-          <article class="feature-card accent-amber">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/></svg>
-            </div>
-            <h3>Color, VFX &amp; Nodes</h3>
-            <p>Includes Color Lab with custom <code>.cube</code> LUTs, Green Screen chroma keying, Node Compositor, Motion Tracker, Roto Studio, Velocity curves, and Audio Studio.</p>
-          </article>
-
-          <article class="feature-card accent-blue">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-            </div>
-            <h3>Import, Backup &amp; Sync</h3>
-            <p>Import Alight Motion XML and After Effects interchange files, save local backups automatically, or sign in with Google for cloud backup and collaboration.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Style Lab Showcase -->
-    <section class="section section-alt" id="styles">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">VYRA Style Lab</span>
-          <h2>Reference-driven editing moods</h2>
-          <p>Analyze real frames from your own reference clips to build reusable velocity, color, and effect profiles.</p>
-        </div>
-
-        <div class="styles-grid">
-          <article class="style-card">
-            <img src="assets/img_style_montagem.jpg" alt="Montagem style preview" loading="lazy" />
-            <div class="style-body">
-              <span class="pill pill-cyan">High Energy</span>
-              <h3>Montagem Beat Sync</h3>
-              <p>Punchy bass zooms, rapid velocity dips, chromatic impacts, and crisp flash hits aligned to every drop.</p>
-            </div>
-          </article>
-          <article class="style-card">
-            <img src="assets/img_style_imitadora.jpg" alt="Imitadora style preview" loading="lazy" />
-            <div class="style-body">
-              <span class="pill pill-violet">Flow &amp; Glow</span>
-              <h3>Imitadora Smooth</h3>
-              <p>Fluid eased camera pans, optical glow halos, directional blur transitions, and balanced highlight roll-off.</p>
-            </div>
-          </article>
-          <article class="style-card">
-            <img src="assets/img_style_raya.jpg" alt="Raya style preview" loading="lazy" />
-            <div class="style-body">
-              <span class="pill pill-magenta">Cinematic</span>
-              <h3>Raya Atmosphere</h3>
-              <p>Warm halation, film grain, subtle camera drift, and graded contrast crafted for story-driven edits.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Install Guide -->
-    <section class="section" id="install">
-      <div class="container install-wrap">
-        <div class="section-head">
-          <span class="section-kicker">Quick Setup</span>
-          <h2>How to install the APK</h2>
-          <p>Works on Android phones and tablets running Android 7.0 (API 24) or newer.</p>
-        </div>
-
-        <div class="tabs" role="tablist" aria-label="Install source">
-          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="release">From Releases</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="actions">From CI Artifacts</button>
-        </div>
-
-        <div class="steps-panel active" id="tab-release" role="tabpanel">
-          <ol class="steps-list">
-            <li>
-              <span class="step-num">1</span>
-              <div>
-                <strong>Download the APK</strong>
-                <p>Tap <strong>Download APK</strong> above to grab the latest <code>vyra-studio-*.apk</code> published on GitHub Releases.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">2</span>
-              <div>
-                <strong>Allow install from your browser</strong>
-                <p>If Android prompts you, enable <em>Install unknown apps</em> for your browser or file manager in Settings.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">3</span>
-              <div>
-                <strong>Open &amp; start editing</strong>
-                <p>Install the package and launch VYRA Studio. Offline local editing works immediately — Google Sign-In is only needed for cloud sync, community, and collaboration.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <div class="steps-panel" id="tab-actions" role="tabpanel">
-          <ol class="steps-list">
-            <li>
-              <span class="step-num">1</span>
-              <div>
-                <strong>Open GitHub Actions</strong>
-                <p>Visit the <a href="https://github.com/davidisadevyeah/vyra-editor/actions" target="_blank" rel="noopener noreferrer">Actions tab</a> and select the newest green <strong>Android CI Build</strong> run.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">2</span>
-              <div>
-                <strong>Download the artifact ZIP</strong>
-                <p>Scroll down to <strong>Artifacts</strong> and download <code>vyra-studio-debug-apk</code> (requires being signed into GitHub).</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">3</span>
-              <div>
-                <strong>Unzip and install</strong>
-                <p>Extract <code>app-debug.apk</code> from the ZIP archive and tap it on your Android device to install.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/ic_vyra_logo.jpg" alt="" class="brand-logo-sm" aria-hidden="true" />
-        <span>VYRA Studio · Android</span>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/davidisadevyeah/vyra-editor" target="_blank" rel="noopener noreferrer">Source Code</a>
-        <a href="https://github.com/davidisadevyeah/vyra-editor/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-        <a href="https://github.com/davidisadevyeah/vyra-editor/actions" target="_blank" rel="noopener noreferrer">Build Status</a>
+      <div class="modal-actions">
+        <button id="btn-exp-cancel" class="btn-secondary">Close</button>
+        <button id="btn-exp-start" class="btn-primary">Render &amp; Download</button>
       </div>
     </div>
-  </footer>
+  </div>
+
+  <!-- New Project Modal -->
+  <div class="modal-backdrop" id="new-project-modal" hidden>
+    <div class="modal-card">
+      <h3>Create New Project</h3>
+      <p class="muted small">Starts a fresh editable timeline saved automatically in your browser.</p>
+
+      <label class="field-label" for="np-name">Project Name</label>
+      <input id="np-name" class="input-full" type="text" value="New Edit" maxlength="48" />
+
+      <div class="row-2" style="margin-top:8px">
+        <div>
+          <label class="field-label" for="np-aspect">Aspect Ratio</label>
+          <select id="np-aspect" class="input-full">
+            <option value="9:16">9:16 Vertical</option>
+            <option value="16:9" selected>16:9 Widescreen</option>
+            <option value="1:1">1:1 Square</option>
+            <option value="4:5">4:5 Portrait</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="np-duration">Duration (s)</label>
+          <input id="np-duration" class="input-full mono" type="number" min="3" max="120" value="12" />
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-np-cancel" class="btn-secondary">Cancel</button>
+        <button id="btn-np-create" class="btn-primary">Create &amp; Open</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
 
   <script src="app.js"></script>
 </body>

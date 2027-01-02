@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download — VYRA Studio</title>
+  <meta name="description" content="Download VYRA Studio or launch the browser editor instantly." />
+  <meta name="theme-color" content="#0A0B0E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/jpeg" href="assets/ic_vyra_logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .dl-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dl-card.featured {
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 12px 38px rgba(0, 229, 255, 0.08);
+    }
+    .dl-card h3 {
+      font-family: "Space Grotesk", sans-serif;
+      margin: 0;
+      font-size: 1.12rem;
+    }
+    .dl-card p { margin: 0; color: var(--text-2); font-size: 0.88rem; line-height: 1.48; }
+    .dl-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      align-self: flex-start;
+      background: var(--panel-2);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .dl-status.ready {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .dl-card .dl-btn {
+      margin-top: auto;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .dl-note {
+      background: var(--panel);
+      border: 1px solid var(--border-s);
+      border-radius: 14px;
+      padding: 18px 20px;
+      color: var(--text-2);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .dl-note code {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--cyan);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <section class="home-view">
+    <div class="home-glow home-glow-cyan" aria-hidden="true"></div>
+    <div class="home-glow home-glow-violet" aria-hidden="true"></div>
+
+    <header class="home-header">
+      <div class="home-container home-nav">
+        <a href="index.html" class="home-brand" style="text-decoration:none;color:inherit">
+          <img src="assets/ic_vyra_logo.jpg" alt="VYRA Studio" class="home-logo" />
+          <span class="brand-name">VYRA <span class="cyan">STUDIO</span></span>
+        </a>
+        <nav class="home-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="download.html" style="color:var(--cyan)">Download</a>
+        </nav>
+        <div class="home-nav-actions">
+          <a href="index.html" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center">Open Web App</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="home-container home-main">
+      <div class="home-hero">
+        <img src="assets/img_vyra_hero.jpg" alt="VYRA Studio preview" class="home-hero-bg" />
+        <div class="home-hero-scrim"></div>
+        <div class="home-hero-content">
+          <span class="home-eyebrow">VYRA Studio · v1.0.0</span>
+          <h1>Download VYRA Studio</h1>
+          <p>Grab a local installer package or launch the full video &amp; motion graphics workspace right in your browser.</p>
+          <div class="home-hero-actions">
+            <a href="index.html" class="btn-primary btn-lg" style="text-decoration:none;display:inline-flex;align-items:center">Launch Web Editor</a>
+            <a href="#packages" class="btn-secondary btn-lg" style="text-decoration:none;display:inline-flex;align-items:center">View Packages</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="home-section" id="packages">
+        <div class="home-section-head">
+          <div>
+            <h2>Available Packages</h2>
+            <p class="muted small">Place your built installer files inside <code>downloads/</code> to activate direct downloads automatically.</p>
+          </div>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card featured">
+            <span class="dl-status ready">Available Now</span>
+            <h3>Web Studio</h3>
+            <p>Full multi-layer timeline, keyframes, live FX, Web Audio beat detection, Auto Headbop, and browser video export.</p>
+            <a href="index.html" class="dl-btn btn-primary">Open Now</a>
+          </article>
+
+          <article class="dl-card">
+            <span class="dl-status" id="status-exe">Waiting for file</span>
+            <h3>Desktop Installer (.exe)</h3>
+            <p>Packaged standalone desktop build generated from the included Tauri v2 project source.</p>
+            <a href="downloads/vyra-studio-setup.exe" download class="dl-btn btn-secondary" data-check="status-exe">Download .exe</a>
+          </article>
+
+          <article class="dl-card">
+            <span class="dl-status" id="status-dmg">Waiting for file</span>
+            <h3>Desktop Disk Image (.dmg)</h3>
+            <p>Packaged standalone disk image bundle generated from the included Tauri v2 project source.</p>
+            <a href="downloads/vyra-studio.dmg" download class="dl-btn btn-secondary" data-check="status-dmg">Download .dmg</a>
+          </article>
+
+          <article class="dl-card">
+            <span class="dl-status" id="status-apk">Waiting for file</span>
+            <h3>Mobile Package (.apk)</h3>
+            <p>Native mobile editor build with full project management, timeline editing, effects, and Auto Headbop.</p>
+            <a href="downloads/vyra-studio.apk" download class="dl-btn btn-secondary" data-check="status-apk">Download .apk</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="dl-note">
+          <strong style="color:var(--text)">Adding your built files:</strong>
+          After compiling your packages, copy them into the <code>docs/downloads/</code> folder using the exact names
+          <code>vyra-studio-setup.exe</code>, <code>vyra-studio.dmg</code>, and <code>vyra-studio.apk</code>.
+          Each card automatically switches to <strong style="color:#6ee7b7">Ready to download</strong> once its file is uploaded beside this page.
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <div class="home-container home-footer-inner">
+        <div class="home-brand">
+          <img src="assets/ic_vyra_logo.jpg" alt="" class="home-logo-sm" aria-hidden="true" />
+          <span class="muted small">VYRA Studio · v1.0.0</span>
+        </div>
+        <a href="index.html" class="cyan small" style="text-decoration:none;font-weight:600">← Back to Home</a>
+      </div>
+    </footer>
+  </section>
+
+  <script>
+    (() => {
+      if (!window.location.protocol.startsWith("http")) return;
+      document.querySelectorAll("a[data-check]").forEach((link) => {
+        const badge = document.getElementById(link.getAttribute("data-check"));
+        if (!badge) return;
+        fetch(link.getAttribute("href"), { method: "HEAD" })
+          .then((res) => {
+            if (res.ok) {
+              badge.textContent = "Ready to download";
+              badge.classList.add("ready");
+            } else {
+              badge.textContent = "Not uploaded yet";
+            }
+          })
+          .catch(() => {
+            badge.textContent = "Not uploaded yet";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

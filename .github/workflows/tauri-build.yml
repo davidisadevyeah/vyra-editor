@@ -1,0 +1,126 @@
+name: Tauri Desktop Build (.dmg & .exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'tauri-desktop/**'
+      - 'docs/**'
+      - '.github/workflows/tauri-build.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tauri-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-macos-dmg:
+    name: Build macOS .dmg
+    runs-on: macos-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: tauri-desktop/src-tauri -> target
+
+      - name: Install Tauri CLI
+        working-directory: tauri-desktop
+        run: npm install
+
+      - name: Generate macOS icon (.icns) and register it
+        working-directory: tauri-desktop
+        run: |
+          npm run icons
+          node -e '
+            const fs = require("fs");
+            const p = "src-tauri/tauri.conf.json";
+            const cfg = JSON.parse(fs.readFileSync(p, "utf8"));
+            if (!cfg.bundle.icon.includes("icons/icon.icns")) {
+              cfg.bundle.icon.push("icons/icon.icns");
+            }
+            fs.writeFileSync(p, JSON.stringify(cfg, null, 2));
+          '
+
+      - name: Build .dmg installer
+        working-directory: tauri-desktop
+        run: npm run build -- --bundles dmg
+
+      - name: Stage vyra-studio.dmg
+        run: |
+          mkdir -p dist-dmg
+          DMG=$(find tauri-desktop/src-tauri/target/release/bundle/dmg -name '*.dmg' | head -n 1)
+          test -n "$DMG"
+          cp "$DMG" dist-dmg/vyra-studio.dmg
+          ls -lh dist-dmg/
+
+      - name: Upload .dmg artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vyra-studio-dmg
+          path: dist-dmg/vyra-studio.dmg
+          if-no-files-found: error
+          retention-days: 30
+
+  build-windows-exe:
+    name: Build Windows .exe & .msi
+    runs-on: windows-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: tauri-desktop/src-tauri -> target
+
+      - name: Install Tauri CLI
+        working-directory: tauri-desktop
+        run: npm install
+
+      - name: Build .exe and .msi installers
+        working-directory: tauri-desktop
+        run: npm run build
+
+      - name: Stage vyra-studio-setup.exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-win | Out-Null
+          $exe = Get-ChildItem -Path tauri-desktop/src-tauri/target/release/bundle/nsis -Filter '*.exe' | Select-Object -First 1
+          if ($exe) { Copy-Item $exe.FullName dist-win/vyra-studio-setup.exe }
+          $msi = Get-ChildItem -Path tauri-desktop/src-tauri/target/release/bundle/msi -Filter '*.msi' | Select-Object -First 1
+          if ($msi) { Copy-Item $msi.FullName dist-win/vyra-studio.msi }
+          Get-ChildItem dist-win
+
+      - name: Upload Windows installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vyra-studio-exe
+          path: dist-win/*
+          if-no-files-found: error
+          retention-days: 30
